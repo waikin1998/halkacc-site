@@ -1,0 +1,155 @@
+/* Shared PWA layout: every rule is scoped to the installed app. */
+.pwa-app {
+  --pwa-viewport-height: 100dvh;
+  --pwa-header-height: calc(clamp(48px, 12vw, 54px) + env(safe-area-inset-top, 0px));
+  --pwa-header-space: var(--pwa-header-height);
+  --pwa-nav-height: calc(64px + var(--pwa-sab, env(safe-area-inset-bottom, 0px)));   /* --pwa-sab:pwa-shell.js 锁住的安全区,防 iPhone 临时报 0 导致底栏跳 */
+  --pwa-bottom-space: var(--pwa-nav-height);
+  --pwa-batch-space: 0px;
+  --pwa-viewport-top: 0px;
+  scroll-padding-top: calc(var(--pwa-header-space) + 12px);
+  scroll-padding-bottom: calc(var(--pwa-bottom-space) + 16px);
+}
+.pwa-app body { box-sizing:border-box; padding-top:var(--pwa-header-space) !important; padding-bottom:calc(var(--pwa-bottom-space) + var(--pwa-batch-space)) !important; }
+.pwa-app .pwa-topbar,.pwa-app .pwa-tabbar { z-index:1000; }
+.pwa-app #pwaSkeleton.on { z-index:995; top:var(--pwa-header-space); bottom:var(--pwa-bottom-space); }
+.pwa-app .pwa-tab { min-height:48px; touch-action:manipulation; }
+.pwa-app .pwa-top-back { min-width:44px; min-height:44px; }
+.pwa-app .pwa-top-context { display:flex; align-items:center; justify-content:center; min-width:56px; min-height:44px; padding:0 10px; font-size:12px; text-decoration:none; color:var(--t-primary-text); }
+.pwa-app :focus-visible { outline:2px solid var(--t-primary); outline-offset:3px; }
+.pwa-app .seller-shell { min-height:calc(var(--pwa-viewport-height) - var(--pwa-header-space) - var(--pwa-bottom-space)); }
+.pwa-app .seller-aside { top:var(--pwa-header-space); min-height:0; }
+.pwa-app .tc-container { box-sizing:border-box; margin-inline:0 !important; max-width:100%; }
+.pwa-app.tc-page .tc-container { padding-top:env(safe-area-inset-top,0px); }
+.pwa-app .tc-container,.pwa-app .stc-container { min-height:0 !important; }
+.pwa-app #vue-seller-ticket-center:empty { min-height:0; }
+.pwa-app .sp-modal-overlay,.pwa-app .modal,.pwa-app .stc-modal-overlay {
+  box-sizing:border-box; padding-top:max(12px,env(safe-area-inset-top,0px)); padding-bottom:max(12px,env(safe-area-inset-bottom,0px));
+}
+.pwa-app .sp-modal { max-height:calc(var(--pwa-viewport-height) - 32px); display:flex; flex-direction:column; }
+.pwa-app .sp-modal__header,.pwa-app .sp-modal__footer { flex-shrink:0; }
+.pwa-app .sp-modal__body { overflow:auto; min-height:0; overscroll-behavior:contain; }
+.pwa-app .sp-group-dialog .sp-modal__body { max-height:calc(var(--pwa-viewport-height) - 200px) !important; }
+.pwa-app .table-responsive { overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; }
+.pwa-app .pf__nav { top:var(--pwa-header-space) !important; }
+.pwa-app #sw-update-bar { bottom:var(--pwa-bottom-space) !important; padding:12px 16px !important; gap:6px; flex-wrap:wrap; }
+@media(max-width:899px) {
+ .pwa-app body { padding-left:env(safe-area-inset-left,0px); padding-right:env(safe-area-inset-right,0px); }
+ .pwa-app .pwa-topbar { padding-left:env(safe-area-inset-left,0px); padding-right:env(safe-area-inset-right,0px); }
+ .pwa-app .pwa-tabbar { padding-left:env(safe-area-inset-left,0px); padding-right:env(safe-area-inset-right,0px); }
+ .pwa-app input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),.pwa-app textarea,.pwa-app select { font-size:16px !important; }
+ .pwa-app.pwa-keyboard-open .pwa-tabbar,.pwa-app.pwa-keyboard-open .pd-buybar { display:none !important; }
+ .pwa-app.pwa-keyboard-open .sp-modal-overlay,.pwa-app.pwa-keyboard-open .modal {
+   top:var(--pwa-viewport-top); bottom:auto; height:var(--pwa-viewport-height);
+ }
+ .pwa-app.pwa-keyboard-open .modal-dialog { margin-top:0; margin-bottom:0; }
+ .pwa-app.pwa-keyboard-open .modal-content { max-height:calc(var(--pwa-viewport-height) - 24px); }
+ .pwa-app.pwa-keyboard-open .modal-body { overflow:auto; }
+}
+@media(min-width:900px) { .pwa-app #sw-update-bar { left:var(--pwa-side,216px) !important; } }
+@media(prefers-reduced-motion:reduce) {
+ .pwa-app body,.pwa-app .pwa-tab,.pwa-app .pwa-tab.tab-pop i,.pwa-app #pwaSkeleton * { animation:none !important; transition:none !important; }
+ .pwa-app { scroll-behavior:auto !important; }
+}
+
+.pwa-app .site-wrapper { min-height:calc(var(--pwa-viewport-height) - var(--pwa-header-space) - var(--pwa-bottom-space)); }
+.pwa-app .ud-page { padding-bottom:0; }
+
+/* The app bar already names the page; keep product counts and actions. */
+.pwa-app .sp-title h1,.pwa-app .sp-title-icon { display:none; }
+
+/* Stable shell dimensions before fonts, Vue and viewport observers load. */
+.pwa-app .pwa-topbar { box-sizing:border-box; height:var(--pwa-header-height); }
+html.pwa-app .pf__editor-tabs { top:var(--pwa-header-space); }
+html.pwa-app .pf__footer { position:static; bottom:auto; margin-top:16px; box-shadow:none; }
+html.pwa-app .um-batch-bar { bottom:var(--pwa-bottom-space); width:calc(100% - 24px); box-sizing:border-box; }
+html.pwa-app .um-top-btn { bottom:calc(var(--pwa-bottom-space) + var(--pwa-batch-space) + 16px); }
+@media(max-width:899px) {
+ .pwa-app .pwa-tabbar { box-sizing:border-box; height:var(--pwa-nav-height); padding-bottom:var(--pwa-sab, env(safe-area-inset-bottom, 0px)); }
+ .pwa-app .pwa-tab { box-sizing:border-box; min-height:0; padding-top:6px; padding-bottom:6px; }
+ .pwa-app .pwa-tab i { display:flex; align-items:center; justify-content:center; height:27px; line-height:27px; flex-shrink:0; }
+}
+@media(min-width:900px) {
+ .pwa-app { --pwa-header-height:56px; --pwa-nav-height:0px; }
+ html.pwa-app .um-batch-bar { left:calc(50% + var(--pwa-side,216px) / 2); max-width:calc(100% - var(--pwa-side,216px) - 24px); width:900px; }
+}
+
+/* Keep chat gestures inside the message list; do not resize around scroll anchoring. */
+html.pwa-app #stc-container { overflow-anchor:none; }
+html.pwa-app #stc-container .stc-messages,
+html.pwa-app #stc-container .stc-sidebar__list,
+html.pwa-app #stc-container textarea {
+  overscroll-behavior-y:contain;
+}
+
+/* ===== 2026-11-06 原生手感(站长:讨厌一根线包着的边框;要更像真 App) ===== */
+/* 顶栏 / 底栏:不画分隔线,改半透明毛玻璃;顶栏滚动后才出现很淡的阴影(pwa-native.js 打 .pwa-scrolled) */
+.pwa-app .pwa-topbar {
+  border-bottom: 0 !important;
+  background: color-mix(in srgb, var(--t-surface, #fff) 84%, transparent) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px);
+  box-shadow: none; transition: box-shadow .2s ease;
+}
+.pwa-app.pwa-scrolled .pwa-topbar { box-shadow: 0 8px 18px -14px rgba(15, 23, 42, .45); }
+@media (max-width: 899px) {
+  .pwa-app .pwa-tabbar {
+    border-top: 0 !important;
+    background: color-mix(in srgb, var(--t-surface, #fff) 84%, transparent) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px);
+    box-shadow: 0 -10px 22px -18px rgba(15, 23, 42, .45) !important;
+  }
+}
+html.pwa-app[data-theme="dark"] .pwa-topbar, html.pwa-app[data-theme="dark"] .pwa-tabbar { background: color-mix(in srgb, var(--t-surface, #232323) 86%, transparent) !important; }
+html.pwa-app[data-theme="dark"].pwa-scrolled .pwa-topbar { box-shadow: 0 8px 18px -14px rgba(0, 0, 0, .9); }
+
+/* 点按:去掉系统灰色高亮;按钮 / 链接长按不弹系统菜单;App 外壳和按钮文字不能被选中(正文照常可选、图片照常可存) */
+.pwa-app, .pwa-app * { -webkit-tap-highlight-color: transparent; }
+.pwa-app a, .pwa-app button { -webkit-touch-callout: none; }
+.pwa-app .pwa-topbar, .pwa-app .pwa-tabbar, .pwa-app button, .pwa-app .btn, .pwa-app [role="tab"] { -webkit-user-select: none; user-select: none; }
+
+/* 下拉刷新圈 */
+#pwaPtr {
+  position: fixed; left: 50%; top: calc(var(--pwa-header-space, 56px) - 38px); z-index: 999;
+  width: 36px; height: 36px; border-radius: 50%; display: none; align-items: center; justify-content: center;
+  background: var(--t-surface, #fff); color: var(--t-text-3, #64748b);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .18); opacity: 0; transform: translate(-50%, 0); pointer-events: none;
+}
+.pwa-app #pwaPtr { display: flex; }
+#pwaPtr.is-ready { color: var(--t-primary, #006fff); }
+#pwaPtr.is-loading svg { animation: pwaPtrSpin .7s linear infinite; }
+@keyframes pwaPtrSpin { to { transform: rotate(360deg); } }
+
+/* iPhone 左边缘右滑返回的箭头 */
+#pwaEdgeBack {
+  position: fixed; left: 0; top: 50%; z-index: 1002; width: 40px; height: 40px; border-radius: 50%;
+  display: none; align-items: center; justify-content: center;
+  background: var(--t-surface, #fff); color: var(--t-text-3, #64748b);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .2); opacity: 0; transform: translate(-48px, -50%); pointer-events: none;
+}
+.pwa-app #pwaEdgeBack { display: flex; }
+#pwaEdgeBack.is-ready { background: var(--t-primary, #006fff); color: #fff; }
+
+/* 断网 / 恢复提示 */
+#pwaNet {
+  position: fixed; left: 50%; top: calc(var(--pwa-header-space, 56px) + 10px); z-index: 1003;
+  max-width: calc(100vw - 32px); padding: 8px 14px; border-radius: 10px; font-size: 13px; line-height: 1.4;
+  background: #1f2937; color: #fff; box-shadow: 0 8px 22px -10px rgba(0, 0, 0, .45);
+  opacity: 0; transform: translate(-50%, -8px); pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+}
+#pwaNet.is-on { opacity: 1; transform: translate(-50%, 0); }
+#pwaNet.is-ok { background: #15803d; }
+@media (prefers-reduced-motion: reduce) { #pwaNet, .pwa-app .pwa-topbar { transition: none; } #pwaPtr.is-loading svg { animation: none; } }
+
+/* 2026-11-06 iPhone(iOS 26)收起键盘 / 滑动后底栏停在半空:pwa-shell.js 量出差值,把底栏、购买栏推回屏幕底边,顶栏跟着可见区域顶边。
+   用独立的 translate 属性,不和元素自己的 transform 动画打架;平时变量为 0 不产生任何位移。 */
+.pwa-app .pwa-tabbar, .pwa-app .pd-buybar, .pwa-app #sw-update-bar { translate: 0 var(--pwa-fix-bottom, 0px); }
+/* 12:31 滑到底继续上拉,iOS 整页回弹时顶栏 / 底栏跟着错位(站长截图):App 模式整页不回弹,像原生 App 一样停在底部;
+   页面里自己能滚的列表(聊天、弹窗)照旧;下拉刷新是 pwa-native.js 用手势做的,不依赖回弹。 */
+html.pwa-app, html.pwa-app body { overscroll-behavior-y: none; }
+
+/* 2026-11-09 站长截图(iPhone 440×956,深色,「我的」页):底栏位置对,但屏幕底边往上 64px 被裁掉(标签文字、选中底色切平),只露出 34px。
+   原因:iOS 把可见区域算矮 64px 时(见上面 --pwa-fix-bottom),底栏被往下推回屏幕底边;「我的」页内容很短,整个文档只有可见区域那么高(892),
+   推下去的那一截落在文档外面,iOS 不画。别的 Tab 页内容长,文档本来就比屏幕高,所以只有「我的」出问题。
+   修法:App 里页面至少铺满整块屏幕(--pwa-viewport-height 由 pwa-shell.js 按屏幕高给),文档就包住了底栏。平时两者相等,没有任何变化。
+   聊天页自己管整页高度,不动;键盘开着时不动。 */
+html.pwa-app:not(.tc-page):not(.pwa-keyboard-open) body:not(:has(#tc-container, #stc-container)) { min-height: max(100%, var(--pwa-viewport-height, 100%)); }

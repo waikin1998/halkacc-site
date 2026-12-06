@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges" role="img" aria-label="Minecraft">
+<rect x="2" y="2" width="20" height="20" rx="1" fill="#6d4327"/>
+<path d="M2 3a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1v6H2z" fill="#5fae3a"/>
+<rect x="2" y="9" width="20" height="2" fill="#4d7f2b"/>
+<rect x="5" y="2" width="3" height="4" fill="#6abf42"/>
+<rect x="13" y="2" width="3" height="3" fill="#6abf42"/>
+<rect x="18" y="4" width="2" height="4" fill="#53992f"/>
+<rect x="4" y="12" width="4" height="4" fill="#5c3821"/>
+<rect x="11" y="13" width="3" height="3" fill="#7d4e2d"/>
+<rect x="16" y="11" width="4" height="4" fill="#7d4e2d"/>
+<rect x="6" y="18" width="3" height="3" fill="#7d4e2d"/>
+<rect x="13" y="17" width="4" height="4" fill="#5c3821"/>
+</svg>
