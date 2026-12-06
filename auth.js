@@ -3,7 +3,7 @@ import {initReferralBackend} from './referral-backend.js?v=20261206referral1';
 import {initInboxCenterBackend} from './inbox-center-backend.js?v=20261206center1';
 import {initInboxBackend} from './inbox-backend.js?v=20261206center1';
 import {initTopupBackend} from './topup-backend.js?v=20261206topup3';
-import {createCheckoutClient} from './checkout-backend.js?v=20261206evidence1';
+import {createCheckoutClient} from './checkout-backend.js?v=20261206roles1';
 import {initUserAdminBackend} from './user-admin-backend.js?v=20261206aftersales1';
 import {initMerchantBackend} from './merchant-backend.js?v=20261206orders1';
 // Firebase web configuration is public. Database permissions enforce account isolation.
