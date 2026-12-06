@@ -1,4 +1,4 @@
-import {initAfterSalesBackend} from './after-sales-backend.js?v=20261206evidence1';
+import {initAfterSalesBackend} from './after-sales-backend.js?v=20261206center2';
 import {initReferralBackend} from './referral-backend.js?v=20261206referral1';
 import {initInboxCenterBackend} from './inbox-center-backend.js?v=20261206center1';
 import {initInboxBackend} from './inbox-backend.js?v=20261206center1';
