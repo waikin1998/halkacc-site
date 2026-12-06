@@ -1,3 +1,4 @@
+import {initCatalogBackend} from './catalog-backend.js?v=20261206categories1';
 import {initAfterSalesBackend} from './after-sales-backend.js?v=20261206center2';
 import {initReferralBackend} from './referral-backend.js?v=20261206referral1';
 import {initInboxCenterBackend} from './inbox-center-backend.js?v=20261206center1';
@@ -12,6 +13,7 @@ import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,cr
 import {getFirestore,doc,runTransaction,onSnapshot,serverTimestamp,collection,query,orderBy,limit} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 const app=initializeApp({apiKey:'AIzaSyCeqS4zv3cD8Eky-TCIy-yovcdCHoPFUHs',authDomain:'bangbang-digital-mall.firebaseapp.com',projectId:'bangbang-digital-mall',storageBucket:'bangbang-digital-mall.firebasestorage.app',messagingSenderId:'1010697156876',appId:'1:1010697156876:web:a83230688449911d47b129'});
 const auth=getAuth(app),db=getFirestore(app),provider=new GoogleAuthProvider();
+initCatalogBackend({db,auth,seeds:window.mallCatalogSeeds()});
 initMerchantBackend({db,auth});
 initUserAdminBackend({db,auth});
 initInboxBackend({db,auth});

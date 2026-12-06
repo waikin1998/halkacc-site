@@ -24,6 +24,7 @@ function renderSupport(){const slug=supportSlug();if(!slug||slug==='categories')
  if(typeof renderSellerStorefront==='function'&&renderSellerStorefront(slug))return true;
  if(typeof renderInboxSupport==='function'&&renderInboxSupport(slug))return true;
  if(typeof renderOrdersSupport==='function'&&renderOrdersSupport(slug))return true;
+ if(typeof renderCatalogAdmin==='function'&&renderCatalogAdmin(slug))return true;
  if(typeof renderUserAdmin==='function'&&renderUserAdmin(slug))return true;
  if(typeof renderIncomeRoute==='function'&&renderIncomeRoute(slug))return true;
  if(typeof renderMerchantAdmin==='function'&&renderMerchantAdmin(slug))return true;
