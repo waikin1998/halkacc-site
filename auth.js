@@ -1,8 +1,9 @@
-import {initAfterSalesBackend} from './after-sales-backend.js?v=20261206aftersales1';
+import {initAfterSalesBackend} from './after-sales-backend.js?v=20261206evidence1';
 import {initReferralBackend} from './referral-backend.js?v=20261206referral1';
-import {initInboxBackend} from './inbox-backend.js?v=20261206inbox1';
+import {initInboxCenterBackend} from './inbox-center-backend.js?v=20261206center1';
+import {initInboxBackend} from './inbox-backend.js?v=20261206center1';
 import {initTopupBackend} from './topup-backend.js?v=20261206topup3';
-import {createCheckoutClient} from './checkout-backend.js?v=20261206referral1';
+import {createCheckoutClient} from './checkout-backend.js?v=20261206evidence1';
 import {initUserAdminBackend} from './user-admin-backend.js?v=20261206aftersales1';
 import {initMerchantBackend} from './merchant-backend.js?v=20261206orders1';
 // Firebase web configuration is public. Database permissions enforce account isolation.
@@ -14,6 +15,7 @@ const auth=getAuth(app),db=getFirestore(app),provider=new GoogleAuthProvider();
 initMerchantBackend({db,auth});
 initUserAdminBackend({db,auth});
 initInboxBackend({db,auth});
+initInboxCenterBackend({db,auth});
 window.mallCheckoutApi=createCheckoutClient(auth);
 initReferralBackend({db,auth,checkout:window.mallCheckoutApi});
 initAfterSalesBackend({db,auth,checkout:window.mallCheckoutApi});
