@@ -8,7 +8,7 @@ function catalogMatch(p,parent,child=null){return MALL_CATALOG.productMatch(p,pa
 function catalogCount(parent,child=null){return REF.products.filter(p=>publicProduct(p)&&catalogMatch(p,parent,child)).length}
 function catalogIcon(n){return n.icon?icon(n.icon):fa('f07b')}
 function catalogLegacyAnchor(n){if(n.section!=='accounts')return '';const i=REF.groups.findIndex(g=>MALL_CATALOG.matches(n,g[0]));return i>=0?'anchor-'+[1,2,3,5,6,7,8,32,60,50][i]:''}
-function catalogMerchantCategories(){return [...new Map(catalogRoots().map(n=>[n.name,[n.name,catalogChildren(n.id).map(c=>c.name)]])).values()]}
+function catalogMerchantCategories(){return [...new Map(catalogRoots(true).filter(n=>!n.archived).map(n=>[n.name,[n.name,catalogChildren(n.id).map(c=>c.name)]])).values()]}
 function catalogHomePlatforms(){return catalogRoots().filter(n=>n.section==='accounts').map(n=>[n.name,n.icon])}
 function catalogGames(){return catalogRoots().filter(n=>n.section==='games').map(n=>[n.name,n.icon,'查看该平台商品',catalogCount(n)])}
 function catalogVisibleName(name,section){return catalogRoots().some(n=>(!section||n.section===section)&&MALL_CATALOG.matches(n,name))}
