@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Private account pages carry noindex in their HTML.
+Sitemap: https://halkacc.com/sitemap.xml
