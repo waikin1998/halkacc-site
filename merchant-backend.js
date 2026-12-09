@@ -33,6 +33,21 @@ export function createMerchantRepository(db,auth){
  }
  return {
   async productInventory(id){const u=user();return runTransaction(db,async tx=>{const s=await productStock(tx,id,u);return {productId:id,items:s.vault.items,count:s.vault.count}})},
+  async exportInventory(id,selected,operationId){
+   const u=user();if(!/^[A-Za-z0-9_-]{1,128}$/.test(id||'')||!/^[a-f0-9]{32}$/.test(operationId||'')||!Array.isArray(selected)||!selected.length||selected.some(r=>!r||!/^[a-f0-9]{64}$/.test(r.id||'')||typeof r.content!=='string')||new Set(selected.map(r=>r.id)).size!==selected.length)throw Error('请选择有效库存后再导出。');
+   const exportRef=doc(db,'productInventories',id,'exports',operationId);
+   return runTransaction(db,async tx=>{
+    const prior=await tx.get(exportRef);if(prior.exists()){const r=prior.data();if(r.merchantId!==u.uid||r.productId!==id||r.count!==selected.length||selected.some(row=>r.items[row.id]!==row.content))throw Error('导出编号已被使用，请重新打开列表。');return {id:operationId,items:r.items,count:r.count,stock:r.afterCount}}
+    const s=await productStock(tx,id,u),items={...s.vault.items},exported={};
+    for(const row of selected){if(typeof items[row.id]!=='string'||items[row.id]!==row.content)throw Error('所选库存已被修改、售出或移除，本次未导出。请刷新后重新选择。');exported[row.id]=items[row.id];delete items[row.id]}
+    const count=Object.keys(items).length,seen={...Object.fromEntries(Object.keys(s.vault.items).map(k=>[k,true])),...(s.vault.seen||{})};
+    tx.set(s.stockRef,{merchantId:u.uid,items,seen,count,revision:(s.managed.exists()?s.managed.data().revision:0)+1,lastExportId:operationId,createdAt:s.managed.exists()?s.managed.data().createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+    tx.update(s.ref,{'product.stock':count,inventoryMode:'managed',updatedAt:serverTimestamp()});
+    tx.set(exportRef,{merchantId:u.uid,productId:id,items:exported,count:selected.length,beforeCount:s.vault.count,afterCount:count,createdAt:serverTimestamp()});
+    return {id:operationId,items:exported,count:selected.length,stock:count};
+   }).catch(e=>{if(e.code==='permission-denied')throw Error('库存权限或状态已变化，本次导出未确认，请刷新列表后重试。');throw e})
+  },
+  async inventoryExports(id){const u=user(),p=await getDoc(doc(db,'publicProducts',id));if(!p.exists()||p.data().merchantId!==u.uid)throw Error('只能查看自己店铺的导出记录。');const snap=await getDocs(query(collection(db,'productInventories',id,'exports'),orderBy('createdAt','desc'),limit(10)));return snap.docs.map(d=>({id:d.id,...d.data()}))},
   async changeInventory(id,itemId,expectedContent,action,content,operationId){
    const u=user();if(!/^[a-f0-9]{64}$/.test(itemId||'')||!['edit','delete'].includes(action)||typeof expectedContent!=='string'||!/^[a-f0-9]{32}$/.test(operationId||''))throw Error('库存操作无效。');
    let newItemId=itemId,after='';if(action==='edit'){const parsed=await globalThis.MALL_STOCK_CORE.build(content);if(parsed.count!==1)throw Error('每条库存只能保存一件商品，请保留一行内容。');[newItemId,after]=Object.entries(parsed.items)[0]}

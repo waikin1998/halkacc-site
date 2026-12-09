@@ -6,7 +6,7 @@ import {initInboxBackend} from './inbox-backend.js?v=20261206center1';
 import {initTopupBackend} from './topup-backend.js?v=20261206topup3';
 import {createCheckoutClient} from './checkout-backend.js?v=20261206roles1';
 import {initUserAdminBackend} from './user-admin-backend.js?v=20261206aftersales1';
-import {initMerchantBackend} from './merchant-backend.js?v=20261208stock1';
+import {initMerchantBackend} from './merchant-backend.js?v=20261209export1';
 // Firebase web configuration is public. Database permissions enforce account isolation.
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,setPersistence,browserLocalPersistence,browserSessionPersistence,reload,updateProfile} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
