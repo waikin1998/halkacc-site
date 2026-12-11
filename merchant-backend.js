@@ -1,5 +1,5 @@
 import {initFinanceBackend} from './merchant-finance-backend.js?v=20261206income2';
-import {doc,collection,query,where,orderBy,limit,onSnapshot,runTransaction,serverTimestamp,getDoc,getDocs} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import {doc,collection,query,where,orderBy,limit,onSnapshot,runTransaction,serverTimestamp,getDoc,getDocs,getAggregateFromServer,sum} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import {onIdTokenChanged} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 export const MERCHANT_ADMIN_UID='Jhxd2XpkKXQcnlRYz0MX4g2ifu32';
 const verified=u=>!!u?.emailVerified;
@@ -76,8 +76,14 @@ export function createMerchantRepository(db,auth){
   async publication(uid,changes){admin();const ref=doc(db,'publicProducts',uid);return runTransaction(db,async tx=>{const snap=await tx.get(ref);if(!snap.exists())throw Error('请先审核通过该申请。');const p=snap.data(),next={published:p.published,sponsorLeft:p.sponsorLeft,sponsorRight:p.sponsorRight};for(const key of Object.keys(next))if(key in changes)next[key]=!!changes[key];if(changes.published===false){next.sponsorLeft=false;next.sponsorRight=false}else if(next.sponsorLeft||next.sponsorRight)next.published=true;tx.update(ref,{...next,updatedAt:serverTimestamp()});return next})}
  }
 }
+export async function loadProductSalesTotal(db,id){
+ if(!/^[A-Za-z0-9_-]{1,128}$/.test(id||''))throw Error('商品编号无效。');
+ const result=await getAggregateFromServer(collection(db,'productPurchaseRecords',id,'records'),{sold:sum('quantity')}),count=result.data().sold;
+ if(!Number.isSafeInteger(count)||count<0)throw Error('销量统计暂时无法核实。');return count;
+}
 export function initMerchantBackend({db,auth}){
  initFinanceBackend({db,auth});
+ window.mallLoadProductSales=id=>loadProductSalesTotal(db,id);window.refreshProductSales?.();
  window.mallLoadPurchases=async id=>{const snap=await getDocs(query(collection(db,'productPurchaseRecords',id,'records'),orderBy('purchasedAt','desc'),limit(20)));return snap.docs.map(d=>d.data())};
  const repo=createMerchantRepository(db,auth);window.mallMerchantApi=repo;
  const state={ready:false,user:null,isAdmin:false,merchantAccount:null,pendingCount:null,merchantAccountReady:false,editingProduct:null,editingReady:false,editingError:'',purchaseRequests:[],purchaseRequestsReady:false,application:null,applicationReady:false,applications:[],products:[],orders:[],ordersReady:false,ordersError:'',listLimit:25,error:'',publicError:'',fromCache:true};let stops=[],generation=0,adminLimit=25;
